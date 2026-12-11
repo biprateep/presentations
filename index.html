@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Tabular Foundation Models Dramatically Outperform Bespoke Photometric Redshift Estimators</title>
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="motion/motion.css?v=20261211142623">
+  <style>
+    /* Restore bold weight over reveal/reset.css */
+    .reveal b, .reveal strong { font-weight: 700; }
+    .reveal i, .reveal em { font-style: italic; }
+    /* Apple-keynote cover typography & balanced widescreen layout */
+    .cover-title {
+      left: 88px; top: 108px; width: 980px;
+      font-size: 74px; font-weight: 400; line-height: 1.18;
+      letter-spacing: -0.02em; color: #000000;
+    }
+    .cover-dash {
+      left: 88px; top: 534px; width: 148px; height: 10px;
+      background: #1973EB; border-radius: 2px;
+    }
+    .cover-name-row {
+      left: 88px; top: 594px; width: 980px;
+      display: flex; flex-direction: row; gap: 18px; align-items: baseline;
+    }
+    .cover-name-row p { position: static; margin: 0; font-size: 56px; line-height: 1.25; }
+    .cover-name-sep { color: #BBBBBB; font-weight: 400; }
+    .cover-name-bn { font-family: "Noto Sans Bengali", "Noto Sans", Arial, sans-serif; }
+    .cover-coauthor-row {
+      left: 88px; top: 696px; width: 980px;
+      display: flex; flex-direction: row; gap: 14px; align-items: baseline;
+    }
+    .cover-coauthor-row p { position: static; margin: 0; font-size: 40px; line-height: 1.3; color: #444444; }
+    .cover-coauthor-row .cover-name-sep { color: #BBBBBB; font-weight: 400; }
+    .cover-name-zh { font-family: "Noto Sans CJK SC", "Noto Sans", Arial, sans-serif; }
+    .cover-links {
+      left: 88px; top: 780px; width: 980px;
+      font-size: 36px; line-height: 1.3; color: #777777;
+    }
+    .cover-logos {
+      left: 88px; top: 904px;
+      display: flex; flex-direction: row; align-items: center; gap: 52px;
+    }
+    .cover-logos img { position: static; margin: 0; display: block; width: auto; object-fit: contain; }
+    .cover-logo-sep {
+      position: static; width: 2px; height: 60px; background: #DDDDDD;
+    }
+    .summary-closing {
+      left: 144px; top: 894px; width: 1520px;
+      font-size: 32px; line-height: 1.38;
+    }
+    /* Slide 15: Official LAZY logo (upper-left reserved zone x in [-6.04, -2.04], y in [+0.30, +1.67]) */
+    .lazy-logo {
+      left: 144px; top: 315px; width: 540px; height: auto;
+      object-fit: contain; display: block;
+    }
+    /* Slide 18: House Acknowledgements layout */
+    .ack-left {
+      left: 144px; top: 248px; width: 520px;
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
+    .ack-left > * { position: static; margin: 0; }
+    .ack-photo {
+      width: 280px; height: 280px;
+      background: #FFFFFF;
+      padding-top: 12px; box-sizing: border-box;
+      object-fit: cover; object-position: 50% 0%;
+      border-radius: 50%; display: block;
+    }
+    .ack-name {
+      margin-top: 24px !important;
+      font-size: 34px; line-height: 1.35; color: #000000;
+    }
+    .ack-affil {
+      font-size: 30px; line-height: 1.35; color: #444444;
+    }
+    .ack-extra {
+      margin-top: 34px !important;
+      font-size: 28px; line-height: 1.45; color: #333333;
+    }
+    .ack-right {
+      left: 740px; top: 256px; width: 1036px;
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
+    .ack-right > * { position: static; margin: 0; }
+    .ack-funded-label {
+      font-size: 36px; font-weight: 700; line-height: 1.3; color: #222222;
+    }
+    .ack-schmidt-logo {
+      height: 310px; width: auto; object-fit: contain; display: block;
+      margin-left: -82px !important;
+      margin-top: -32px !important;
+      margin-bottom: -64px !important;
+    }
+    .ack-fellowship {
+      margin-top: 24px !important;
+      font-size: 36px; line-height: 1.48; color: #222222;
+    }
+    @keyframes ackFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #acknowledgements.present .ack-left {
+      animation: ackFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+    #acknowledgements.present .ack-right {
+      animation: ackFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
+    }
+    /* Slide 6: Upcoming survey telescope row (upper half y > -0.10) */
+    .survey-img {
+      top: 225px; width: 470px; height: 270px;
+      object-fit: contain; border-radius: 8px; display: block;
+    }
+    .survey-cap {
+      top: 508px; width: 470px;
+      font-size: 32px; line-height: 1.25; text-align: center; color: #222222;
+    }
+    /* Refined house-light Reveal.js navigation cues */
+    .reveal .controls {
+      color: #1973EB;
+      font-size: 8px;
+    }
+    .reveal .controls .controls-arrow:before,
+    .reveal .controls .controls-arrow:after {
+      height: 0.28em;
+      border-radius: 0.14em;
+    }
+    .reveal .controls .enabled,
+    .reveal .controls .enabled.fragmented,
+    .reveal .controls[data-controls-back-arrows="faded"] .navigate-left.enabled,
+    .reveal .controls[data-controls-back-arrows="faded"] .navigate-up.enabled {
+      opacity: 0.35;
+    }
+    .reveal .controls .enabled:hover,
+    .reveal .controls .enabled.fragmented:hover,
+    .reveal .controls[data-controls-back-arrows="faded"] .navigate-left.enabled:hover,
+    .reveal .controls[data-controls-back-arrows="faded"] .navigate-up.enabled:hover {
+      opacity: 0.9;
+    }
+    .reveal .progress {
+      height: 3px !important;
+      color: #1973EB;
+      background: rgba(25, 115, 235, 0.12);
+    }
+    .reveal .progress span {
+      background: #1973EB;
+    }
+    /* Apple-clean top-right slide menu button & drawer */
+    .deck-menu-btn {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      z-index: 40;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Sans", Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1;
+      color: #444444;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #E5E5E5;
+      border-radius: 9px;
+      cursor: pointer;
+      opacity: 0.45;
+      transition: opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      padding: 0;
+    }
+    .deck-menu-btn:hover,
+    .deck-menu-btn:focus-visible {
+      opacity: 1;
+      border-color: #CCCCCC;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      outline: none;
+    }
+    .deck-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 44;
+      background: rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .deck-menu-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .deck-menu-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 356px;
+      max-width: 88vw;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      font-family: "Noto Sans", Arial, sans-serif;
+      color: #111111;
+      background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-left: 1px solid #E5E5E5;
+      box-shadow: none;
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .deck-menu-drawer.open {
+      transform: translateX(0);
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.08);
+    }
+    .deck-menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid #EEEEEE;
+    }
+    .deck-menu-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #666666;
+    }
+    .deck-menu-close {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #666666;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .deck-menu-close:hover {
+      background: #F2F2F2;
+      color: #111111;
+    }
+    .deck-menu-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .deck-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #222222;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .deck-menu-item:hover {
+      background: #F5F7FA;
+    }
+    .deck-menu-item.active {
+      background: rgba(25, 115, 235, 0.09);
+      color: #1973EB;
+      font-weight: 700;
+    }
+    .deck-menu-num {
+      flex: 0 0 22px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #888888;
+      text-align: right;
+    }
+    .deck-menu-item.active .deck-menu-num {
+      color: #1973EB;
+    }
+    .deck-menu-label {
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .deck-menu-footer {
+      padding: 12px 14px 16px;
+      border-top: 1px solid #EEEEEE;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .deck-menu-action {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #333333;
+      background: #F7F8FA;
+      border: 1px solid #E5E5E5;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .deck-menu-action:hover {
+      background: rgba(25, 115, 235, 0.08);
+      border-color: rgba(25, 115, 235, 0.35);
+      color: #1973EB;
+    }
+    .deck-menu-action kbd {
+      font-family: inherit;
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #FFFFFF;
+      border: 1px solid #DCDCDC;
+      color: #666666;
+    }
+    @media print {
+      .deck-menu-btn,
+      .deck-menu-backdrop,
+      .deck-menu-drawer,
+      .reveal .controls,
+      .reveal .progress {
+        display: none !important;
+      }
+      #acknowledgements .ack-left,
+      #acknowledgements .ack-right {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <script>
+    // MathJax 4, SVG output with one path per glyph, all files local.
+    window.MathJax = {
+      loader: { load: ["[tex]/html"], paths: { mathjax: "vendor/mathjax", "mathjax-newcm": "vendor/mathjax-newcm-font" } },
+      startup: { typeset: false },
+      tex: { packages: { "[+]": ["html"] } },
+      svg: { fontCache: "none" },
+      options: {
+        enableMenu: false, enableEnrichment: false, enableSpeech: false, enableBraille: false,
+        enableExplorer: false,
+        menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: false, collapsible: false } },
+      },
+    };
+  </script>
+  <script src="vendor/mathjax/tex-svg.js"></script>
+  <script src="vendor/reveal/reveal.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1: House Cover Slide + Sculptural Animated Paper Motif -->
+      <section id="cover" data-scene="cover" data-no-number>
+        <h1 class="cover-title">
+          <b>Tabular Foundation Models</b> Dramatically Outperform Bespoke Photometric Redshift Estimators
+        </h1>
+        <div class="cover-dash"></div>
+        <div class="cover-name-row">
+          <p>Biprateep Dey</p>
+          <p class="cover-name-sep">|</p>
+          <p class="cover-name-bn">বিপ্রতীপ দে</p>
+        </div>
+        <div class="cover-coauthor-row">
+          <p>with Joshua S. Speagle</p>
+          <p class="cover-name-sep">|</p>
+          <p class="cover-name-zh">沈佳士</p>
+        </div>
+        <p class="cover-links">
+          <a href="mailto:b.dey@utoronto.ca">b.dey@utoronto.ca</a> &nbsp;&middot;&nbsp; <a href="https://arxiv.org/abs/2610.39332">arXiv:2610.39332</a>
+        </p>
+        <div class="cover-logos">
+          <img src="assets/logos/uoft.png?v=20261211142623" alt="University of Toronto" style="height:92px">
+          <div class="cover-logo-sep"></div>
+          <img src="assets/logos/vector-trimmed.png?v=20261211142623" alt="Vector Institute" style="height:62px">
+        </div>
+      </section>
+
+      <!-- Slide 2 -->
+      <section data-scene="whyDistances">
+        <h2 class="slide-title">Why Do We Need Galaxy Distances?</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 3 -->
+      <section data-scene="cosmologicalRedshift">
+        <h2 class="slide-title">Redshift Is a Proxy for Distance</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 4 -->
+      <section data-scene="spectroscopy">
+        <h2 class="slide-title">Measuring Redshift with Spectroscopy</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 5 -->
+      <section data-scene="whatIsPhotoZ">
+        <h2 class="slide-title" style="font-size:70px; top:54px">Redshifts from Images: Photometric Redshift*</h2>
+        <div class="title-dash"></div>
+        <p class="credit" style="font-size:28px; color:#555555">*Photometric redshifts are abbreviated as <i>photo-z</i>&rsquo;s</p>
+      </section>
+
+      <!-- Slide 6 -->
+      <section data-scene="upcomingSurveys">
+        <h2 class="slide-title">Upcoming Surveys Rely on Photo-<i>z</i>&rsquo;s</h2>
+        <div class="title-dash"></div>
+        <img class="survey-img" src="assets/surveys/rubin.jpeg?v=20261211142623" alt="Vera C. Rubin Observatory" style="left:144px">
+        <p class="survey-cap" style="left:144px">Vera C. Rubin Observatory</p>
+        <img class="survey-img" src="assets/surveys/roman.png?v=20261211142623" alt="Nancy Grace Roman Space Telescope" style="left:725px">
+        <p class="survey-cap" style="left:725px">Nancy Grace Roman</p>
+        <img class="survey-img" src="assets/surveys/euclid.jpeg?v=20261211142623" alt="Euclid Space Telescope" style="left:1306px">
+        <p class="survey-cap" style="left:1306px">Euclid</p>
+        <p class="credit">Image courtesy: Rubin Observatory, NASA, ESA</p>
+      </section>
+
+      <!-- Slide 7 -->
+      <section data-scene="pdfsAndBias">
+        <h2 class="slide-title">Challenges: Degeneracies and Bias</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 8 -->
+      <section data-scene="nextWordTables">
+        <h2 class="slide-title">Next-“Word” Prediction on Tables</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 9 -->
+      <section data-scene="syntheticWorlds">
+        <h2 class="slide-title">Training on Synthetic Tables</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 10 -->
+      <section data-scene="fewerFunctions">
+        <h2 class="slide-title">TFMs: A Prior Over Function Space</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 11 -->
+      <section data-scene="experimentSetup">
+        <h2 class="slide-title">Controlled Experiment: LSST DESC DC1</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 12 -->
+      <section data-scene="resultsRepresentative">
+        <h2 class="slide-title">Results: 40&times; Sample Efficiency</h2>
+        <div class="title-dash"></div>
+        <p class="credit" style="font-size:26px; color:#555555">*CDE = Conditional Density Estimation</p>
+      </section>
+
+      <!-- Slide 13 -->
+      <section data-scene="resultsSelectionBias">
+        <h2 class="slide-title">Results: Under Selection Bias</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 14 -->
+      <section data-scene="resultsInContextCal">
+        <h2 class="slide-title">Results: In-Context Calibration</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 15 -->
+      <section data-scene="lazyPackage">
+        <h2 class="slide-title">One API for Every TFM: LAZY</h2>
+        <div class="title-dash"></div>
+        <img class="lazy-logo" src="assets/logos/lazy-logo.svg?v=20261211142623" alt="LAZY logo">
+      </section>
+
+      <!-- Slide 16 -->
+      <section data-scene="multimodalFuture">
+        <h2 class="slide-title">The Future: Multimodal TFMs</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 17 -->
+      <section data-scene="lazyMultimodal">
+        <h2 class="slide-title">Experimental Multimodal Support in LAZY</h2>
+        <div class="title-dash"></div>
+      </section>
+
+      <!-- Slide 18: House Acknowledgements Slide -->
+      <section id="acknowledgements" data-scene="acknowledgements">
+        <h2 class="slide-title">Acknowledgements</h2>
+        <div class="title-dash"></div>
+        <div class="ack-left">
+          <img class="ack-photo" src="assets/people/josh-speagle.jpeg?v=20261211142623" alt="Joshua S. Speagle">
+          <p class="ack-name"><b>Joshua S. Speagle</b></p>
+          <p class="ack-affil">Assistant Professor<br>University of Toronto</p>
+          <p class="ack-extra">
+            Thanks also to <b>Tristan Fattedad</b> and <b>NERSC</b> (HEP-ERCAP0036802).
+          </p>
+        </div>
+        <div class="ack-right">
+          <p class="ack-funded-label">Funded by:</p>
+          <img class="ack-schmidt-logo" src="assets/logos/schmidt-sciences.png?v=20261211142623" alt="Schmidt Sciences">
+          <p class="ack-fellowship">
+            Biprateep Dey is a postdoctoral fellow at the University of Toronto in the Eric and Wendy Schmidt AI in Science Postdoctoral Fellowship Program, a program of Schmidt Sciences.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 19: Animated Summary Slide -->
+      <section id="summary" data-scene="summaryAnimated">
+        <h2 class="slide-title">Summary: TFMs for Photometric Redshifts</h2>
+        <div class="title-dash"></div>
+        <p class="summary-closing">
+          <b>Thanks for your attention!</b> Questions, comments or collaborations?<br>
+          Slides: <a href="https://biprateep.de/presentations/ML4PS2026/">biprateep.de/presentations/ML4PS2026</a> &middot;
+          Contact: <a href="mailto:b.dey@utoronto.ca">b.dey@utoronto.ca</a><br>
+          Paper: <a href="https://arxiv.org/abs/2610.39332">arXiv:2610.39332</a> &middot;
+          Code: <a href="https://github.com/biprateep/lazy-tfm">github.com/biprateep/lazy-tfm</a>
+        </p>
+      </section>
+
+    </div>
+  </div>
+  <script type="module" src="deck.js?v=20261211142623"></script>
+</body>
+</html>
